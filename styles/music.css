@@ -1,0 +1,22 @@
+nav div{align-items:center}
+.music-switch,#detail .bar .music-switch{
+  display:flex;align-items:center;justify-content:center;gap:3px;
+  width:42px;height:44px;padding:0;flex:none;background:transparent;
+  color:inherit;border:0;cursor:pointer;opacity:.74;transition:opacity .25s
+}
+nav .music-switch{margin-inline:-9px}
+#detail .bar .music-switch{margin-left:auto;margin-right:12px;color:#fff}
+#detail .bar #close{margin-left:0}
+.music-switch span{color:inherit;height:18px;width:2px;background:currentColor;transform:scaleY(var(--idle,.28));transition:transform .3s}
+.music-switch span:nth-child(2){--idle:.61;--delay:-.32s;--scale:.56}
+.music-switch span:nth-child(3){--idle:.39;--delay:-.6s;--scale:.9}
+.music-switch span:nth-child(4){--idle:.77;--delay:-.14s;--scale:.56}
+.music-switch span:nth-child(5){--delay:-.49s}
+.music-switch:is(:hover,:focus-visible,[aria-pressed=true]),#detail .bar .music-switch:is(:hover,:focus-visible,[aria-pressed=true]){opacity:1}
+.music-switch:is(:hover,[aria-pressed=true]) span{transform:scaleY(var(--scale,.31))}
+.music-switch[aria-pressed=true] span{animation:jingBeat .84s ease-in-out var(--delay,0s) infinite}
+@keyframes jingBeat{0%,100%{transform:scaleY(.22)}40%{transform:scaleY(.97)}70%{transform:scaleY(.44)}}
+@media(max-width:480px){nav div{gap:14px}#detail .bar .music-switch{margin-right:4px}}
+@media(prefers-reduced-motion:reduce){.music-switch[aria-pressed=true] span{animation:none}.music-switch span{transition:none}}
+
+

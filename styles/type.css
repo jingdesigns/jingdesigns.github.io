@@ -1,0 +1,49 @@
+/* Interface typography only. Hero artwork and the pass keep their own scales. */
+:root{
+ --caption:clamp(11px,.8vw,13px);
+ --control:clamp(12px,.94vw,15px);
+ --body:clamp(14px,1.06vw,18px);
+ --lead:clamp(16px,1.3vw,22px);
+ --headline:clamp(26px,2.25vw,44px);
+ --reading:1.8;
+}
+nav div a,#filters button,#detail #next,#experience .endlink{font-size:var(--control);font-weight:600;letter-spacing:.045em}
+nav .logo{font-size:var(--lead)}
+.rule,#total,#detail #counter,#story .eyebrow,#detail figcaption,#grid .tags span,.case-tags span,#profile>div>span{font-size:var(--caption);font-variant-numeric:tabular-nums}
+#grid .summary,#story .case-head p,#story .case-intro p,#career details p{font-size:var(--body);line-height:var(--reading)}
+#grid .summary{line-height:1.55}
+@font-face{font-family:CardTitle;src:url(../assets/montserrat-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+#grid .meta{font-family:CardTitle,"PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(20px,6.15cqw,34px);font-weight:600;letter-spacing:-.028em;line-height:1.24;font-kerning:normal}
+#story .case-head h2,#profile h3{font-size:var(--headline);letter-spacing:-.025em;line-height:1.28}
+#story .case-head h3,#career summary,#contact .copy-list button{font-size:var(--lead);line-height:1.5}
+#profile p{font-size:clamp(16px,1.17vw,21px);line-height:var(--reading)}
+#career summary span{font-size:var(--control);line-height:1.5}
+#contact h2{font-size:clamp(42px,7.3vw,136px)}
+@media(max-width:960px){:root{--headline:clamp(26px,6.6vw,40px)}}
+@media(max-width:700px){
+ :root{--control:clamp(11px,3.1vw,13px)}
+ #contact h2{font-size:12.6vw}
+ #contact .copy-list button{font-size:clamp(15px,4vw,18px)}
+ #career summary{font-size:15px}
+}
+
+
+
+
+.jing{display:block;width:100%;aspect-ratio:1}
+nav .logo{display:grid;place-items:center start;min-width:44px;height:min(44px,var(--nav-h));color:inherit}
+nav .jing{width:clamp(28px,2.55vw,37px)}
+nav .logo .jing{pointer-events:none}
+nav .logo:is(:hover,:active,:focus-visible){color:#fff}
+.studio nav .logo,.studio nav .logo:is(:hover,:active,:focus-visible){color:#101010}
+nav .logo:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+nav .logo:active .jing{scale:.93}
+.topprint .jing{width:8.2cqw;color:#24252c;filter:drop-shadow(0 1px .4px #fff9)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ nav .jing path{transition:transform .32s cubic-bezier(.2,.72,.25,1)}
+ nav .logo:hover path:nth-child(1){transform:translate(-6px,-6px)}
+ nav .logo:hover path:nth-child(2){transform:translate(6px,-6px)}
+ nav .logo:hover path:nth-child(3){transform:translate(-6px,6px)}
+ nav .logo:hover path:nth-child(4){transform:translate(6px,6px)}
+ nav .jing{overflow:visible}
+}

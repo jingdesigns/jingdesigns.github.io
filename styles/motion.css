@@ -1,0 +1,132 @@
+/* The sticky bar is bounded by #work. */
+:root{--nav-h:72px;--tabs-h:56px}
+@media(max-width:760px){:root{--nav-h:57px;--tabs-h:50px}}
+@media(max-height:500px) and (orientation:landscape){:root{--nav-h:42px;--tabs-h:46px}}
+nav{height:var(--nav-h)}
+html{scroll-padding-top:var(--nav-h)}
+#filterStart{display:block;height:1px;pointer-events:none}
+#filters{position:sticky;top:var(--nav-h);z-index:10;height:var(--tabs-h);margin:0 0 clamp(16px,2vw,30px);isolation:isolate}
+#filters::before{content:"";position:absolute;inset:0 calc(-1 * var(--edge));z-index:-1;background:#000;box-shadow:inset 0 -1px transparent;transition:background .22s,box-shadow .22s}
+#filters.pinned::before{background:rgba(9,9,11,.96);box-shadow:inset 0 -1px #ffffff21;backdrop-filter:blur(12px)}
+#grid{overflow-anchor:none}
+.card{scroll-margin-top:calc(var(--tabs-h) + 12px)}
+.card .meta::after{content:"";width:8px;height:8px;flex:none;background:currentColor;margin-right:3px;transform-origin:center;transition:transform .45s cubic-bezier(.22,.85,.24,1)}
+@media(prefers-reduced-motion:no-preference){
+ .card:is(:hover,:focus-visible) .meta::after{transform:rotate(45deg)}
+}
+
+/* Initial asset load */
+#opening{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#000;color:#eeede9;pointer-events:none;transition:opacity .32s ease}
+#opening.light{background:#fafafa;color:#111}
+#opening.done{opacity:0}
+#opening .mark{width:60px}
+#opening .jing{width:100%;display:block;overflow:visible;margin:auto}
+#opening path{transform-box:fill-box;transform-origin:center}
+#opening path:nth-child(1){--dx:-24%;--dy:-24%;--lag:0ms}
+#opening path:nth-child(2){--dx:24%;--dy:-24%;--lag:55ms}
+#opening path:nth-child(3){--dx:-24%;--dy:24%;--lag:110ms}
+#opening path:nth-child(4){--dx:24%;--dy:24%;--lag:165ms}
+@keyframes jing-load{
+ 0%{opacity:.24;transform:translate(var(--dx),var(--dy)) scale(.8)}
+ 28%,67%{opacity:1;transform:none}
+ 100%{opacity:.24;transform:translate(var(--dx),var(--dy)) scale(.8)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #opening:not(.done) path{animation:jing-load 1.18s var(--lag) cubic-bezier(.22,.72,.19,1) infinite both}
+ #opening.done path{transition:transform .22s,opacity .22s;transform:none;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){#opening{transition:none}}
+
+/* Real scroll position drives both directions. */
+@keyframes drift{from{translate:0 0;opacity:1}to{translate:0 7svh;opacity:.2}}
+@keyframes settle{from{scale:1.038}to{scale:1}}
+@keyframes lift{from{opacity:.32;translate:0 18px}to{opacity:1;translate:none}}
+@keyframes read-line{
+ 0%{opacity:0;transform:translate3d(var(--side,0px),24px,0)}
+ 20%,94%{opacity:1;transform:none}
+ 100%{opacity:0;transform:translate3d(0,-15px,0)}
+}
+@keyframes heading-flow{
+ 0%{opacity:0;transform:translateY(110%) skewY(5deg)}
+ 18%,94%{opacity:1;transform:none}
+ 100%{opacity:0;transform:translateY(-108%)}
+}
+@keyframes rule-flow{
+ 0%{scale:0 1;transform-origin:left}
+ 18%,94%{scale:1 1}
+ 100%{scale:0 1;transform-origin:right}
+}
+#profile h3 b{display:inline-block;font-weight:inherit;white-space:pre}
+#profile h3{overflow:clip;overflow-clip-margin:3px;line-height:1.36}
+#profile>div>span{display:flex;align-items:center;gap:14px}
+#profile>div>span::after{content:"";width:34px;height:1px;background:#18181a}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  body:not(.studio) #home article{animation:drift linear both;animation-timeline:scroll(root);animation-range:0px 92svh}
+  .card,.contact-info .copy-list{animation:lift cubic-bezier(.22,.72,.32,1) both;animation-timeline:view();animation-range:entry 0% entry 46%}
+  .card .picture{view-timeline-name:--art-entry}
+  .card .art{animation:settle ease-out both;animation-timeline:--art-entry;animation-range:entry 0% entry 85%}
+  #profile>div{--side:-12px}
+  #profile>div:nth-child(even){--side:12px}
+  #profile h3{view-timeline:--heading block;view-timeline-inset:var(--nav-h) 0px}
+  #profile h3 b{
+   animation:heading-flow cubic-bezier(.28,.67,.37,1) both;
+   animation-timeline:--heading;animation-range:cover var(--offset) cover 103%;
+  }
+  #profile>div>span{
+   animation:read-line cubic-bezier(.25,.64,.41,1) both;
+   animation-timeline:view(block var(--nav-h) 0px);
+  }
+  #profile>div>span{view-timeline:--label block}
+  #profile>div>span::after{animation:rule-flow ease both;animation-timeline:--label}
+ }
+}
+
+
+
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  #experience .rule,#career details,#experience .endlink{
+   animation:read-line cubic-bezier(.22,.68,.3,1) both;
+   animation-timeline:view(block var(--nav-h) 0px);
+  }
+  #career details:nth-child(odd){--side:-10px}
+  #career details:nth-child(even){--side:10px}
+  #experience .endlink{animation-range:cover 0% cover 110%}
+  .studio .bioLeft,.studio .bioRight{
+   animation:up19 .65s .24s both,about-away linear both;
+   animation-timeline:auto,scroll(root);
+   animation-range:normal,0px 44svh;
+  }
+ }
+}
+@keyframes about-away{from{translate:0 0;filter:none}to{translate:0 -32px;filter:opacity(0)}}
+
+
+/* About reading sequence */
+#profile p{color:#54545b;line-height:1.85;margin-bottom:1.25em}
+#profile strong{font-weight:700;color:#101012}
+#profile p span{font:inherit;letter-spacing:inherit;display:block}
+#profile p .bio-mask{overflow:clip;white-space:pre;overflow-clip-margin:1px;view-timeline:--bio-row block;view-timeline-inset:var(--nav-h) 0px}
+#profile>div:nth-child(3)>span::after{width:54px}
+@keyframes bio-row{
+ 0%{opacity:0;transform:translateY(102%)}
+ 17%,86%{opacity:1;transform:none}
+ 100%{opacity:0;transform:translateY(-102%)}
+}
+@keyframes leave-copy{
+ to{opacity:0;translate:0 -20px;clip-path:inset(0 0 100% 0)}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  #profile .bio-mask>span{animation:bio-row cubic-bezier(.22,.68,.26,1) both;animation-timeline:--bio-row}
+ }
+ .studio.about-leave :is(.identity,#profile>div,#experience){animation:leave-copy .21s cubic-bezier(.5,0,.88,.48) both;pointer-events:none}
+ .studio.about-leave .identity{animation-name:screen-out}
+}
+@media(max-width:950px),(max-aspect-ratio:1/1){
+ #profile>div,#profile>div:nth-child(2){width:min(88%,570px);padding:34px 0}
+ #profile p{font-size:16px;line-height:1.82}
+}
+
+

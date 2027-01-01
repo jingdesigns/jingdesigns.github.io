@@ -13,6 +13,7 @@ const finishOpening=(()=>{
   await nextPaint()
   await nextPaint()
   root.classList.remove('waiting')
+  document.querySelector('.portrait-frame img').loading='eager'
   layer.classList.add('done')
   setTimeout(()=>layer.remove(),340)
  }

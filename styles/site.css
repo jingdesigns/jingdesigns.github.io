@@ -208,7 +208,7 @@ footer a,.identity a,.rule a,.email a{background:linear-gradient(currentColor,cu
 :is(footer,.identity,.rule,.email) a:is(:hover,:focus-visible){background-size:100% 1px;text-decoration:none}
 #story picture{display:block}
 
-@media(min-width:951px) and (min-aspect-ratio:1/1){
+@media(min-width:951px) and (orientation:landscape){
 #profile>div:nth-child(4){margin-left:67%;min-height:48svh}
 #profile>div{min-height:66svh;padding-block:7svh}
 #profile h3{font-size:clamp(21px,2.04vw,40px)}

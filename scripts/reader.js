@@ -9,6 +9,7 @@ const reader=(()=>{
  function measure(){
   if(!detail.open)return
   const height=detail.clientHeight,top=detail.querySelector('.bar').offsetHeight+10
+  detail.style.setProperty('--bar-height',(top-10)+'px')
   const length=Math.max(1,height-top-16)
   max=Math.max(0,detail.querySelector(".bar").offsetHeight+story.offsetHeight-height)
   const size=Math.min(length,Math.max(36,length*height/detail.scrollHeight))
@@ -17,10 +18,11 @@ const reader=(()=>{
   rail.style.top=top+'px'
   rail.style.height=length+'px'
   thumb.style.height=size+'px'
-  detail.classList.toggle('short-panel',story.firstElementChild.offsetHeight>height-top)
+  detail.classList.toggle('short-panel',story.firstElementChild.offsetHeight>height-top+10-parseFloat(getComputedStyle(story).paddingTop))
   paint()
  }
  const observer=new ResizeObserver(measure)
+ observer.observe(detail.querySelector('.bar'))
  observer.observe(story)
  observer.observe(detail)
  detail.addEventListener('scroll',()=>{

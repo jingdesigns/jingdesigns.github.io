@@ -4,9 +4,14 @@ async function mountPortrait(el,dir='./',embedded=null){
  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'})
  const url=n=>embedded?embedded[n]:dir+n
  const load=async n=>{let t=await new T.TextureLoader().loadAsync(url(n));t.flipY=false;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());return t}
- const unpack=async name=>{let r=await fetch(url(name));if(!r.ok)throw Error(r.status)
+ const unpack=async name=>{
+ if(!embedded&&typeof portraitFiles!=='undefined'&&portraitFiles[name]){
+  const unpacked=await portraitFiles[name]
+  if(unpacked)return unpacked
+ }
+ let r=await fetch(url(name));if(!r.ok)throw Error(r.status)
  let bytes=await r.arrayBuffer();return new Uint8Array(bytes)[0]===31?new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():bytes}
- let [atlas,yarn,dots,skinmap,relief,raw,pindata]=await Promise.all([load('atlas.webp'),load('yarn.png'),load('freckles.png'),load('skin.png'),load('relief.png'),unpack('portrait.gz'),unpack('silk.gz')])
+ let [atlas,yarn,dots,skinmap,relief,raw,pindata,woolData,accentData]=await Promise.all([load('atlas.webp'),load('yarn.webp'),load('freckles.png'),load('skin.webp'),load('relief.webp'),unpack('portrait.gz'),unpack('silk.gz'),unpack('wool.gz'),unpack('accents.gz')])
  yarn.wrapS=yarn.wrapT=T.RepeatWrapping
  const root=new T.Group();scene.add(root)
  const bones=['Head','Gaze.R','Gaze.L','Brow.R','Brow.L','Smile.R','Smile.L','Lip','Lid.R','Lid.L'].map(name=>Object.assign(new T.Bone(),{name}))
@@ -231,7 +236,7 @@ async function mountPortrait(el,dir='./',embedded=null){
  }
 
 
- offset=0;raw=await unpack('wool.gz')
+ offset=0;raw=woolData
  const fabrics=[parts.Beanie,parts.Cuff].map(part=>{
   const g=part.geometry,lit=g.attributes.lighting,plain=new T.BufferAttribute(Float32Array.from(get(Uint8Array,lit.count*3),x=>x/120),3)
   return show=>g.setAttribute('lighting',show?lit:plain)
@@ -302,7 +307,7 @@ async function mountPortrait(el,dir='./',embedded=null){
  for(let i=0;i<n;i++)if(data[i*10+9]>.5)metal.push(data[i*10],data[i*10+1],data[i*10+2])
  jewel(pid++,metal,pin)
  }
- raw=await unpack('accents.gz');offset=0
+ raw=accentData;offset=0
  for(const name of ['Lens.R','Lens.L','Filaments']){
  if(name==='Filaments'){
  const count=get(Uint32Array,1)[0],N=count*36,P=get(Int16Array,N*3),C=get(Uint8Array,count),W=get(Uint8Array,N)
@@ -580,7 +585,7 @@ async function mountPortrait(el,dir='./',embedded=null){
  function updateGlass(ms,dt){
   const aim=isStudio()?1:0
   if(goal===-1){frost.value=1-aim;starting=true}
-  if(starting&&goal===aim&&changeTime===0){changeTime=ms;starting=false}
+  if(starting&&goal===aim&&changeTime===0&&!document.documentElement.classList.contains("waiting")){changeTime=ms;starting=false}
   phase20.value=reduced?0:(ms*.001)%(50*Math.PI)
   if(aim||frost.value>.001||isOver)glassCoords()
   if(aim!==goal){elapsed20=0;changeTime=starting?0:ms;from=frost.value;goal=aim}
@@ -693,6 +698,7 @@ async function mountPortrait(el,dir='./',embedded=null){
  updateGlass(ms,dt)
  renderer.render(scene,camera);distort21(dt)
  }
+ if(!reduced)renderer.compile(fxScene,camera)
  last=performance.now()/1000;loop(performance.now());el.classList.add('ready')
  return {pose,setPins,parts,bones,blink(){nextBlink=performance.now();peakSeen=false;forced=null},setBlink(v){forced=v==null?null:Math.min(1,Math.max(0,v))},dispose(){cancelAnimationFrame(raf);ac.abort();observer.disconnect();glassMap.value.dispose();resize.disconnect();Object.values(parts).forEach(m=>{m.geometry.dispose();m.material.dispose()});sk.dispose();atlas.dispose();yarn.dispose();dots.dispose();skinmap.dispose();relief.dispose();jewels.forEach(j=>{j.geometry.dispose();j.material.dispose()});sparkles.forEach(m=>{m.geometry.dispose();m.material.dispose()});image21.value?.dispose();signal.material.dispose();signal.geometry.dispose();renderer.dispose();canvas.remove();el.classList.remove('ready')}}
 }

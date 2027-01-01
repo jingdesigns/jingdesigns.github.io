@@ -15,7 +15,14 @@ function render(cat){
  }).join('')
 
 }
-render(selected)
+if(document.documentElement.classList.contains('waiting')&&!location.hash.startsWith('#case/')){
+ const reveal=new MutationObserver(()=>{
+  if(document.documentElement.classList.contains('waiting'))return
+  reveal.disconnect()
+  if(!grid.children.length)render(selected)
+ })
+ reveal.observe(document.documentElement,{attributes:true,attributeFilter:['class']})
+}else render(selected)
 
 const filterBar=$('#filters'),filterStart=$('#filterStart')
 function filterPosition(){

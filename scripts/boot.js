@@ -1,4 +1,4 @@
-function layout(){let a=document.querySelector('article'),s=Math.min(document.querySelector('main').clientWidth/a.offsetWidth,document.querySelector("main").offsetHeight/a.offsetHeight*(a.offsetWidth===1000?.78:.965));a.style.setProperty('--s',s);a.style.setProperty('--folio-stroke',Math.max(2.35,1.35/(s*(a.offsetWidth===1000?.69:1)))+'px');a.style.visibility='visible'}
+function layout(){let a=document.querySelector('article'),s=Math.min(document.querySelector('main').clientWidth/a.offsetWidth,document.querySelector("main").offsetHeight/a.offsetHeight*(a.offsetWidth===1000?.78:.965));a.style.setProperty('--s',s);a.style.visibility='visible'}
 layout();addEventListener('resize',layout)
 
 const host=document.querySelector('#portrait')

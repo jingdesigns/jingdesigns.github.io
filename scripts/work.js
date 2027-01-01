@@ -13,6 +13,7 @@ function render(cat){
 
  return '<a class="card" href="#case/'+id+'">'+artwork(id,covers)+'<span class="meta">'+title+'</span><span class="summary">'+sub+'</span><span class="tags">'+[type,...tags].map(tag=>'<span>'+tag+'</span>').join('')+'</span></a>'
  }).join('')
+ prepareMedia(grid)
 
 }
 if(document.documentElement.classList.contains('waiting')&&!location.hash.startsWith('#case/')){
@@ -44,3 +45,4 @@ filterBar.onclick=e=>{
  animate(grid,[{opacity:.38,transform:'translateY(7px)'},{opacity:1,transform:'none'}],300)
  syncFilter()
 }
+

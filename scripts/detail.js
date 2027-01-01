@@ -71,6 +71,7 @@ function show(p,way=1){
  story.innerHTML=text+'<div class="case-media">'+pages.map((page,j)=>figure(p,page,j)).join('')+'</div>'
  clearTimeout(closeTimer)
  detail.classList.remove('closing')
+ prepareMedia(story)
  const switching=detail.open
  if(!switching)detail.showModal()
  detail.scrollTop=0
@@ -167,5 +168,6 @@ $('#close').onclick=exitDetail
 detail.oncancel=e=>{e.preventDefault();exitDetail()}
 addEventListener('popstate',route)
 route()
+
 
 
